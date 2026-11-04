@@ -9,6 +9,7 @@ import frc.robot.subsystems.SwerveSubsystem;
 import swervelib.SwerveInputStream;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
@@ -62,6 +63,10 @@ public class RobotContainer {
   private void configureBindings() {
     Command driveAngularVelocityCommand = m_SwerveSubsystem.driveFieldOriented(driveAngularVelocity);
 		m_SwerveSubsystem.setDefaultCommand(driveAngularVelocityCommand);
+
+    m_driverController.a().onTrue(new InstantCommand(()-> System.out.println("ddue thats actually epic bro liek bro omg bro like bro bro bro")));
+    m_mechanismController.y().whileTrue(new InstantCommand(()-> System.out.println("Nice job you click Y")));
+    m_driverController.rightTrigger(0.5).onTrue(new InstantCommand(()->System.out.println("pew pew")));
   }
 
   /**
