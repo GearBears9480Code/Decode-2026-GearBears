@@ -5,6 +5,7 @@
 package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
+import frc.robot.subsystems.Example;
 import frc.robot.subsystems.SwerveSubsystem;
 import swervelib.SwerveInputStream;
 
@@ -22,6 +23,7 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
   SwerveSubsystem m_SwerveSubsystem = new SwerveSubsystem();
+  Example example = new Example();
 
   private SwerveInputStream driveAngularVelocity;
 
@@ -39,6 +41,8 @@ public class RobotContainer {
 
     // SmartDashboard.putData("Shooter subsystem", m_ShooterSubsystem);
   }
+
+//hello!(verity important)
 
   private void configureSwerveInputs() {
 		driveAngularVelocity = SwerveInputStream.of(m_SwerveSubsystem.getDrive(),
@@ -67,6 +71,8 @@ public class RobotContainer {
     m_driverController.a().onTrue(new InstantCommand(()-> System.out.println("ddue thats actually epic bro liek bro omg bro like bro bro bro")));
     m_mechanismController.y().whileTrue(new InstantCommand(()-> System.out.println("Nice job you click Y")));
     m_driverController.rightTrigger(0.5).onTrue(new InstantCommand(()->System.out.println("pew pew")));
+    m_driverController.leftTrigger(0.2).onTrue(new InstantCommand(()-> example.setMotorSpeed(0.5))).onFalse(new InstantCommand(()-> example.setMotorSpeed(0)));
+
   }
 
   /**
@@ -76,8 +82,8 @@ public class RobotContainer {
    */
   public Command getAutonomousCommand() {
     // An example command will be run in autonomous
-    return m_SwerveSubsystem.getAutonomousCommand("NewLeftTrench");
+    // return m_SwerveSubsystem.getAutonomousCommand("NewLeftTrench");
     // return m_SwerveSubsystem.getAutonomousCommand("NewRightTrench");
-    // return new InstantCommand();
+    return new InstantCommand();
   }
 }

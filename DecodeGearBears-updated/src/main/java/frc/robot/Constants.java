@@ -36,6 +36,8 @@ public final class Constants {
 
     public static final int HopperSpindexer = 48;
     public static final int HopperKicker = 49;
+
+    public static final int ExampleMotor = 51;
   }
 
   public static class VisionConstants {
