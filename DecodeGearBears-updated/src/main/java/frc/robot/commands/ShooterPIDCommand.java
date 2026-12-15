@@ -78,12 +78,12 @@ public class ShooterPIDCommand extends Command {
 
             shooter.rotateTurret(turretVelocity);
         }
-        if (!manualHood) {
-            double hoodPosition = shooter.getHoodRotation();
-            double hoodVelocity = hoodPID.calculate(hoodPosition);
+        // if (!manualHood) {
+        //     double hoodPosition = shooter.getHoodRotation();
+        //     double hoodVelocity = hoodPID.calculate(hoodPosition);
                 
-            shooter.rotateHood(hoodVelocity);
-        }
+        //     shooter.rotateHood(hoodVelocity);
+        // }
     }
 
     public void end(boolean interrupted) {

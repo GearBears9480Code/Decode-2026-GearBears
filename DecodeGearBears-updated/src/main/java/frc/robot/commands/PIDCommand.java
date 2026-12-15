@@ -41,6 +41,10 @@ public class PIDCommand extends Command {
         pidController.setSetpoint(setpoint);
     }
 
+    public void setThreshold(double threshhold) {
+        this.threshhold = threshhold;
+    }
+
     @Override
     public void initialize() {
     }

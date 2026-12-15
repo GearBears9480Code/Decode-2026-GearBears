@@ -6,6 +6,7 @@ package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.ActivateShooting;
+import frc.robot.commands.PIDCommand;
 import frc.robot.subsystems.HopperSubsystem;
 import frc.robot.subsystems.IntakeSubsystem;
 import frc.robot.subsystems.ShooterSubsystem;
@@ -16,7 +17,9 @@ import frc.robot.subsystems.VisionSubsystem;
 
 import com.pathplanner.lib.auto.NamedCommands;
 
+import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
@@ -107,13 +110,27 @@ public class RobotContainer {
     m_driverController.leftTrigger(0.2).onTrue(new InstantCommand(() -> m_IntakeSubsystem.setArmVelocity(0.75))).onFalse(new InstantCommand(() -> m_IntakeSubsystem.setArmVelocity(0)));
     m_driverController.rightTrigger(0.2).onTrue(new InstantCommand(() -> m_IntakeSubsystem.setArmVelocity(-0.75))).onFalse(new InstantCommand(() -> m_IntakeSubsystem.setArmVelocity(0)));
 
+    PIDCommand rotate = new PIDCommand(new PIDController(Constants.ShooterConstants.hoodKp, 
+                                                        Constants.ShooterConstants.hoodKi,
+                                                        Constants.ShooterConstants.flyWheelKd),
+                                        m_ShooterSubsystem::rotateHood, m_ShooterSubsystem::getHoodRotation);
+    rotate.setThreshold(0.5);
 
+    m_mechanismController.leftBumper().onTrue(new InstantCommand(() -> {
+      rotate.setSetpoint(10);
+      CommandScheduler.getInstance().schedule(rotate);
+    }));
+
+    m_mechanismController.leftTrigger(0.5).onTrue(new InstantCommand(() -> {
+      rotate.setSetpoint(0);
+      CommandScheduler.getInstance().schedule(rotate);
+    }));
     
     m_mechanismController.a().onTrue(new InstantCommand(() -> m_ShooterSubsystem.resetPositions()));
     // m_mechanismController.x().onTrue(new InstantCommand(() -> m_ShooterSubsystem.shoot(0.79))).onFalse(new InstantCommand(() -> m_ShooterSubsystem.shoot(0)));
     m_mechanismController.x().onTrue(new InstantCommand(() -> activateShooting.toggleFlywheel()));
     m_mechanismController.rightBumper().onTrue(new InstantCommand(() -> m_ShooterSubsystem.pid.manualToggle()));
-    m_mechanismController.leftBumper().onTrue(new InstantCommand(() -> m_ShooterSubsystem.pid.hoodManaulToggle()));
+    // m_mechanismController.leftBumper().onTrue(new InstantCommand(() -> m_ShooterSubsystem.pid.hoodManaulToggle()));
     m_mechanismController.rightTrigger(0.5).onTrue(activateShooting).onFalse(new InstantCommand(() -> activateShooting.stop()));
 
     m_mechanismController.povLeft().onTrue(new InstantCommand(() -> m_ShooterSubsystem.rotateTurret(0.05))).onFalse(new InstantCommand(() -> m_ShooterSubsystem.rotateTurret(0)));
