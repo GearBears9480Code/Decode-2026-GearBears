@@ -4,6 +4,7 @@ import java.util.function.DoubleConsumer;
 import java.util.function.DoubleSupplier;
 
 import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Subsystem;
 
@@ -47,6 +48,10 @@ public class PIDCommand extends Command {
 
     @Override
     public void initialize() {
+        pidController.setPID(
+            SmartDashboard.getNumber("kP", 0), 
+            SmartDashboard.getNumber("kI", 0), 
+            SmartDashboard.getNumber("kD", 0));
     }
 
     @Override

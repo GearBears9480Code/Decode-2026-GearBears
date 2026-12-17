@@ -18,6 +18,7 @@ import frc.robot.subsystems.VisionSubsystem;
 import com.pathplanner.lib.auto.NamedCommands;
 
 import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
@@ -72,6 +73,9 @@ public class RobotContainer {
     NamedCommands.registerCommand("ToggleVision", (new InstantCommand(() -> m_ShooterSubsystem.pid.manualToggle())));
 
     // SmartDashboard.putData("Shooter subsystem", m_ShooterSubsystem);
+    SmartDashboard.putNumber("kP", 0);
+    SmartDashboard.putNumber("kI", 0);
+    SmartDashboard.putNumber("kD", 0);
   }
 
   private void configureSwerveInputs() {
